@@ -232,3 +232,15 @@ Phi-accrual: computes a continuous suspicion score from historical heartbeat int
 
 ### Lamport Clock / Vector Clock
 Logical clocks that order events by causality instead of untrustworthy wall-clock time. Lamport: a single counter giving a causally-consistent partial order (happened-before implies smaller timestamp, not the reverse). Vector clock: one counter per node, can definitively detect before/after/concurrent — the principled alternative to LWW's timestamp guessing. See [Module 12](modules/12-consensus-coordination-time.md).
+
+### Two-Phase Commit (2PC)
+Coordinator asks all participants to prepare (phase 1), then commits or aborts everyone together (phase 2); achieves strict cross-system atomicity but is blocking — a coordinator crash after prepare leaves participants holding locks indefinitely. An extreme CP/PC choice, largely avoided at scale. See [Module 13](modules/13-distributed-transactions.md).
+
+### Saga (Orchestration vs Choreography) / Compensating Transaction
+A sequence of independent local transactions, each with a compensating transaction to run if a later step fails; gives up strict isolation (the partially-undone intermediate state is genuinely visible) to avoid 2PC's blocking cost. Orchestration: central coordinator directs steps. Choreography: services react to events with no central coordinator. See [Module 13](modules/13-distributed-transactions.md).
+
+### Dual Write Problem / Outbox Pattern
+Dual write: atomically updating a database and publishing an event to a separate system (e.g. a message broker) can fail partway, silently losing or falsely publishing events. Outbox pattern: write the event as a row in the same local DB transaction as the real change, then asynchronously/idempotently publish it via a background process (often CDC-based). See [Module 13](modules/13-distributed-transactions.md).
+
+### At-Least-Once Delivery
+The practical default for message brokers and retried calls — true exactly-once delivery is prohibitively expensive. "Exactly-once" behavior is usually achieved by combining at-least-once delivery with idempotent processing on the receiving end, not by preventing duplicates at the transport layer. See [Module 13](modules/13-distributed-transactions.md).
