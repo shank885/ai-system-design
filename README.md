@@ -65,7 +65,7 @@ Progress tracker: [PROGRESS.md](PROGRESS.md)
 ### Part IV — Scale and Traffic
 | # | Module | Status |
 |---|---|---|
-| 14 | Load Balancing, Proxies & Service Discovery | ⬜ |
+| 14 | [Load Balancing, Proxies & Service Discovery](modules/14-load-balancing-service-discovery.md) | ✅ |
 | 15 | Messaging & Streaming: Queues vs Logs, Kafka, Delivery Semantics | ⬜ |
 | 16 | Batch & Stream Processing: MapReduce, Spark, Flink, CDC, Event Sourcing | ⬜ |
 | 17 | Rate Limiting, Quotas & Admission Control | ⬜ |

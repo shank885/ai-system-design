@@ -244,3 +244,21 @@ Dual write: atomically updating a database and publishing an event to a separate
 
 ### At-Least-Once Delivery
 The practical default for message brokers and retried calls — true exactly-once delivery is prohibitively expensive. "Exactly-once" behavior is usually achieved by combining at-least-once delivery with idempotent processing on the receiving end, not by preventing duplicates at the transport layer. See [Module 13](modules/13-distributed-transactions.md).
+
+### Forward Proxy vs Reverse Proxy
+Forward proxy acts on behalf of the client (hidden from the destination server). Reverse proxy acts on behalf of the server (hidden from the client) — a load balancer is always a reverse proxy. See [Module 14](modules/14-load-balancing-service-discovery.md).
+
+### L4 vs L7 Load Balancing
+L4 (transport): routes on IP/port only, fast, protocol-agnostic, no content-based routing possible. L7 (application): parses HTTP/gRPC content (path, headers, cookies), enables content-based routing and sticky sessions, more processing overhead. See [Module 14](modules/14-load-balancing-service-discovery.md).
+
+### Load Balancing Algorithms
+Round robin (simple, assumes uniform request cost), weighted round robin (accounts for heterogeneous backend capacity), least connections (adapts to variable request cost), IP hash/consistent hashing (Module 10 applied here), least response time (most adaptive). See [Module 14](modules/14-load-balancing-service-discovery.md).
+
+### Active vs Passive Health Checks
+Active: periodic probes to a health endpoint (inherits Module 12's false-positive/slow-detection trade-off). Passive: inferred from real traffic outcomes, no probe overhead but slower to catch untested-path failures. A health check must verify real serviceability (dependencies reachable), not just process liveness. See [Module 14](modules/14-load-balancing-service-discovery.md).
+
+### Sticky Sessions (Session Affinity)
+Pinning a client to the same backend instance (via cookie or IP hash) when that backend holds client-specific state (e.g. a WebSocket). A real operational cost — complicates rolling deployments, load rebalancing, and scaling; prefer externalizing state (Redis) to keep backends stateless where feasible. See [Module 14](modules/14-load-balancing-service-discovery.md).
+
+### Service Discovery (Client-Side vs Server-Side)
+Client-side: client queries the registry and load-balances itself, connecting directly (no extra hop, duplicated logic per client). Server-side: client hits a load balancer that queries the registry (simple clients, extra hop/potential SPOF). Registries are commonly backed by Module 12's coordination services. See [Module 14](modules/14-load-balancing-service-discovery.md).

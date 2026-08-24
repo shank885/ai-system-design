@@ -18,7 +18,7 @@ Legend: ⬜ not started · 🔶 in progress · ✅ done (quiz passed)
 | 11 | CAP, PACELC & Consistency Models | ✅ | 2026-08-20 |
 | 12 | Consensus, Coordination & Time | ✅ | 2026-08-21 |
 | 13 | Distributed Transactions | ✅ | 2026-08-21 |
-| 14 | Load Balancing, Proxies & Service Discovery | ⬜ | |
+| 14 | Load Balancing, Proxies & Service Discovery | ✅ | 2026-08-24 |
 | 15 | Messaging & Streaming | ⬜ | |
 | 16 | Batch & Stream Processing | ⬜ | |
 | 17 | Rate Limiting, Quotas & Admission Control | ⬜ | |
