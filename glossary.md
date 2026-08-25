@@ -262,3 +262,15 @@ Pinning a client to the same backend instance (via cookie or IP hash) when that 
 
 ### Service Discovery (Client-Side vs Server-Side)
 Client-side: client queries the registry and load-balances itself, connecting directly (no extra hop, duplicated logic per client). Server-side: client hits a load balancer that queries the registry (simple clients, extra hop/potential SPOF). Registries are commonly backed by Module 12's coordination services. See [Module 14](modules/14-load-balancing-service-discovery.md).
+
+### Message Queue vs Pub-Sub vs Event Log
+Queue (RabbitMQ/SQS): point-to-point, one message → one consumer, removed once acknowledged (competing consumers for load distribution). Pub-sub: one message → every subscriber gets an independent copy. Event log (Kafka): durable, ordered, retained regardless of consumption; each consumer/group tracks its own offset, enabling replay. See [Module 15](modules/15-messaging-streaming.md).
+
+### Kafka Partitioning & Ordering
+A topic splits into partitions (Module 10's partitioning applied here), each an independently ordered, replicated (Module 09) log; ordering is guaranteed only within a partition, so ordering-sensitive keys must hash consistently to the same partition. See [Module 15](modules/15-messaging-streaming.md).
+
+### Delivery Semantics (At-Most-Once / At-Least-Once / Exactly-Once)
+At-most-once: can silently lose, never duplicates. At-least-once: the practical default, requires idempotent consumers. Exactly-once: very hard in general; Kafka's EOS covers Kafka-internal processing only — any external side effect (e.g. calling a payment API) still needs its own idempotency handling. See [Module 15](modules/15-messaging-streaming.md).
+
+### Consumer Lag / Backpressure
+The gap between the latest produced and latest processed message; unbounded growth means consumers can't keep pace with producers — fixed by more consumer capacity (up to partition count) or throttling production, depending on the actual bottleneck. Directly analogous to feature-pipeline staleness risk in ML systems. See [Module 15](modules/15-messaging-streaming.md).
