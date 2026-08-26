@@ -274,3 +274,18 @@ At-most-once: can silently lose, never duplicates. At-least-once: the practical 
 
 ### Consumer Lag / Backpressure
 The gap between the latest produced and latest processed message; unbounded growth means consumers can't keep pace with producers — fixed by more consumer capacity (up to partition count) or throttling production, depending on the actual bottleneck. Directly analogous to feature-pipeline staleness risk in ML systems. See [Module 15](modules/15-messaging-streaming.md).
+
+### MapReduce / Spark
+MapReduce: map (parallel) → shuffle (expensive) → reduce (aggregate per key); fault tolerance via re-running deterministic/idempotent tasks; data locality moves compute to data. Spark: keeps intermediate data in memory across pipeline stages instead of writing to disk per stage, tracks lineage for recompute-based fault tolerance — much faster for multi-stage/iterative pipelines. See [Module 16](modules/16-batch-stream-processing.md).
+
+### Event Time vs Processing Time / Watermark
+Event time: when something actually happened. Processing time: when the system saw it — windowing by processing time silently misattributes late/buffered/out-of-order events. A watermark is a tunable estimate of "no more late events are coming" for a window, trading completeness against latency (can never be certain, an FLP-flavored limit). See [Module 16](modules/16-batch-stream-processing.md).
+
+### Lambda vs Kappa Architecture
+Lambda: separate batch + stream pipelines merged at query time (accurate, but dual-codebase maintenance cost). Kappa: everything as a stream, reprocessing via full event-log replay — simpler, but depends on the log being durable/replayable enough to substitute for batch. See [Module 16](modules/16-batch-stream-processing.md).
+
+### Change Data Capture (CDC) — Log-Based
+Captures DB changes as an event stream. Log-based CDC (e.g. Debezium) reads the database's own WAL directly rather than relying on application code to publish events — zero app changes, structurally can't miss a write, unlike the dual-write-prone "publish on write" approach. Powers cache invalidation, the Outbox pattern, search index sync, stream ingestion. See [Module 16](modules/16-batch-stream-processing.md).
+
+### Event Sourcing (vs CDC) / CQRS
+Event Sourcing: the event sequence itself is the source of truth; current state is a derived, replayable view (genuinely different from CDC, where the current-state table remains authoritative and CDC is just a derived export). Often paired with CQRS: writes go through the event log, reads are served from a separately maintained materialized projection. See [Module 16](modules/16-batch-stream-processing.md).
