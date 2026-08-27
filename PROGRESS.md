@@ -21,7 +21,7 @@ Legend: ⬜ not started · 🔶 in progress · ✅ done (quiz passed)
 | 14 | Load Balancing, Proxies & Service Discovery | ✅ | 2026-08-24 |
 | 15 | Messaging & Streaming | ✅ | 2026-08-25 |
 | 16 | Batch & Stream Processing | ✅ | 2026-08-25 |
-| 17 | Rate Limiting, Quotas & Admission Control | ⬜ | |
+| 17 | Rate Limiting, Quotas & Admission Control | ✅ | 2026-08-27 |
 | 18 | Resiliency | ⬜ | |
 | 19 | Observability | ⬜ | |
 | 20 | Deployment & Infrastructure | ⬜ | |

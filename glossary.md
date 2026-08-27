@@ -289,3 +289,15 @@ Captures DB changes as an event stream. Log-based CDC (e.g. Debezium) reads the 
 
 ### Event Sourcing (vs CDC) / CQRS
 Event Sourcing: the event sequence itself is the source of truth; current state is a derived, replayable view (genuinely different from CDC, where the current-state table remains authoritative and CDC is just a derived export). Often paired with CQRS: writes go through the event log, reads are served from a separately maintained materialized projection. See [Module 16](modules/16-batch-stream-processing.md).
+
+### Rate Limiting Algorithms (Token Bucket, Leaky Bucket, Sliding/Fixed Window)
+Fixed Window: simple, but boundary burst can allow up to 2x limit. Sliding Window Log: perfectly accurate, memory scales with request volume (impractical at scale). Sliding Window Counter: practical compromise, most common in production. Token Bucket: allows controlled bursts up to bucket capacity, then caps sustained rate. Leaky Bucket: smooths to a perfectly constant output rate, delays bursts. See [Module 17](modules/17-rate-limiting-admission-control.md).
+
+### Distributed Rate Limiting
+Multiple rate-limiter instances tracking counts only locally can let a client exceed the intended global limit by spreading requests across instances. Fixed via shared state (Redis — adds per-request latency/dependency) or approximate gossip-based counting (PACELC latency-vs-consistency trade-off applied to rate-limit accuracy). See [Module 17](modules/17-rate-limiting-admission-control.md).
+
+### Rate Limit vs Quota
+Rate limit: short-term burst control (requests/second or /minute). Quota: longer-term cumulative usage cap (requests/day or /month), often tied to billing. A client can stay under a rate limit while still massively exceeding a quota — commonly enforced together. See [Module 17](modules/17-rate-limiting-admission-control.md).
+
+### Admission Control (Load Shedding, Priority-Based Admission)
+Generalizes rate limiting: deciding whether to accept work based on current system health, not just per-client counters. Load shedding rejects some requests under overload to protect overall health; priority-based admission favors high-value traffic when not everything can be served; adaptive concurrency limits tune accepted load from real-time latency/error signals. See [Module 17](modules/17-rate-limiting-admission-control.md).

@@ -68,7 +68,7 @@ Progress tracker: [PROGRESS.md](PROGRESS.md)
 | 14 | [Load Balancing, Proxies & Service Discovery](modules/14-load-balancing-service-discovery.md) | ✅ |
 | 15 | [Messaging & Streaming: Queues vs Logs, Kafka, Delivery Semantics](modules/15-messaging-streaming.md) | ✅ |
 | 16 | [Batch & Stream Processing: MapReduce, Spark, Flink, CDC, Event Sourcing](modules/16-batch-stream-processing.md) | ✅ |
-| 17 | Rate Limiting, Quotas & Admission Control | ⬜ |
+| 17 | [Rate Limiting, Quotas & Admission Control](modules/17-rate-limiting-admission-control.md) | ✅ |
 | 18 | Resiliency: Timeouts, Retries, Circuit Breakers, Degradation | ⬜ |
 
 ### Part V — Running It in Production
