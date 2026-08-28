@@ -301,3 +301,18 @@ Rate limit: short-term burst control (requests/second or /minute). Quota: longer
 
 ### Admission Control (Load Shedding, Priority-Based Admission)
 Generalizes rate limiting: deciding whether to accept work based on current system health, not just per-client counters. Load shedding rejects some requests under overload to protect overall health; priority-based admission favors high-value traffic when not everything can be served; adaptive concurrency limits tune accepted load from real-time latency/error signals. See [Module 17](modules/17-rate-limiting-admission-control.md).
+
+### Timeout Budget
+Every network call needs a timeout, or a hung dependency causes callers to wait indefinitely, exhausting their own thread/connection resources and becoming unresponsive themselves. Timeout budgets should shrink going deeper into a call chain, not grow, to avoid wasted work when an upstream caller gives up before a downstream call completes. See [Module 18](modules/18-resiliency.md).
+
+### Exponential Backoff / Jitter / Retry Budget
+Backoff: each retry waits longer than the last, giving a struggling dependency room to recover. Jitter: randomizes retry delay to avoid synchronized retry storms (the cache-stampede problem, replayed). Retry budget: caps total retries so a struggling dependency isn't kept overwhelmed indefinitely. Retries are only safe for idempotent operations. See [Module 18](modules/18-resiliency.md).
+
+### Circuit Breaker
+Tracks a dependency's failure rate and "fails fast" once it's persistently failing, instead of every caller waiting out a timeout. States: Closed (normal) → Open (fail immediately) → Half-open (test a few calls, then close or reopen). See [Module 18](modules/18-resiliency.md).
+
+### Bulkhead
+Isolates resource pools (e.g. thread pools) per dependency, so one dependency's resource exhaustion can't starve calls to other, healthy dependencies sharing the same caller. Distinct from a circuit breaker: bulkheads limit blast radius, circuit breakers decide whether to keep calling a troubled dependency at all. See [Module 18](modules/18-resiliency.md).
+
+### Graceful Degradation / Cascading Failure
+Graceful degradation: serving a reduced-but-useful response (cached fallback data, disabled non-critical features, partial results) instead of failing outright. Cascading failure: one slow dependency causes callers to hang, exhausting their own resources and becoming unresponsive to their own callers, propagating outward — the failure mode all of this module's patterns defend against. See [Module 18](modules/18-resiliency.md).

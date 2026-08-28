@@ -22,7 +22,7 @@ Legend: ⬜ not started · 🔶 in progress · ✅ done (quiz passed)
 | 15 | Messaging & Streaming | ✅ | 2026-08-25 |
 | 16 | Batch & Stream Processing | ✅ | 2026-08-25 |
 | 17 | Rate Limiting, Quotas & Admission Control | ✅ | 2026-08-27 |
-| 18 | Resiliency | ⬜ | |
+| 18 | Resiliency | ✅ | 2026-08-28 |
 | 19 | Observability | ⬜ | |
 | 20 | Deployment & Infrastructure | ⬜ | |
 | 21 | Security | ⬜ | |
