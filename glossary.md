@@ -316,3 +316,18 @@ Isolates resource pools (e.g. thread pools) per dependency, so one dependency's 
 
 ### Graceful Degradation / Cascading Failure
 Graceful degradation: serving a reduced-but-useful response (cached fallback data, disabled non-critical features, partial results) instead of failing outright. Cascading failure: one slow dependency causes callers to hang, exhausting their own resources and becoming unresponsive to their own callers, propagating outward — the failure mode all of this module's patterns defend against. See [Module 18](modules/18-resiliency.md).
+
+### Metrics vs Logs vs Traces
+Metrics: aggregate numeric measurements (how much/how often — cheap, good for dashboards/alerting/trends). Logs: discrete timestamped event records (what exactly happened, for one instance). Traces: a request's path across services as spans (where in a multi-service chain time/failure occurred). Standard debugging sequence: metrics detect → traces localize → logs explain. See [Module 19](modules/19-observability.md).
+
+### Percentile vs Average (Tail Latency)
+Percentiles (p50/p95/p99) reveal how the slowest X% of requests actually perform; an average can look healthy while a meaningful minority have a bad experience. Never average percentiles across instances — recompute from combined raw distributions/histograms. See [Module 19](modules/19-observability.md).
+
+### Correlation ID / Trace Context Propagation
+A shared identifier generated at a request's entry point and passed to every downstream service call (and included in every log line), letting you reconstruct one request's full journey across independently-logging services. Formalized in distributed tracing as trace ID + span ID + parent span ID. See [Module 19](modules/19-observability.md).
+
+### SLI / SLO / SLA / Error Budget
+SLI: the specific metric measured, reflecting real user experience. SLO: an internal target for that SLI. SLA: a looser, external/contractual commitment giving margin before customer-facing breach. Error budget: the allowed failure rate an SLO implies, turned into a concrete decision rule — healthy budget enables faster shipping, exhausted budget triggers a halt on risky changes to prioritize reliability. See [Module 19](modules/19-observability.md).
+
+### Alert on Symptoms, Not Causes
+Alerting directly on SLI/SLO violations (a real user-facing symptom) rather than every possible underlying cause (e.g. CPU > 80%, which may not reflect any actual problem) avoids alert fatigue — a flood of low-signal alerts that trains engineers to ignore alerts generally, making a genuinely critical one more likely to be missed. See [Module 19](modules/19-observability.md).
