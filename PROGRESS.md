@@ -24,7 +24,7 @@ Legend: ⬜ not started · 🔶 in progress · ✅ done (quiz passed)
 | 17 | Rate Limiting, Quotas & Admission Control | ✅ | 2026-08-27 |
 | 18 | Resiliency | ✅ | 2026-08-28 |
 | 19 | Observability | ✅ | 2026-08-31 |
-| 20 | Deployment & Infrastructure | ⬜ | |
+| 20 | Deployment & Infrastructure | ✅ | 2026-09-01 |
 | 21 | Security | ⬜ | |
 | 22 | Monoliths, Microservices, DDD, Mesh | ⬜ | |
 | 23 | Data Architecture | ⬜ | |

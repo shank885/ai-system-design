@@ -331,3 +331,18 @@ SLI: the specific metric measured, reflecting real user experience. SLO: an inte
 
 ### Alert on Symptoms, Not Causes
 Alerting directly on SLI/SLO violations (a real user-facing symptom) rather than every possible underlying cause (e.g. CPU > 80%, which may not reflect any actual problem) avoids alert fatigue — a flood of low-signal alerts that trains engineers to ignore alerts generally, making a genuinely critical one more likely to be missed. See [Module 19](modules/19-observability.md).
+
+### Container vs VM
+A container shares the host OS kernel (namespace/cgroup isolation), starting in milliseconds; a VM virtualizes hardware and boots a full separate kernel, taking much longer. Container images eliminate environment drift. Fast container startup is what makes canary deployments and autoscaling practical. See [Module 20](modules/20-deployment-infrastructure.md).
+
+### Kubernetes (Pod, Deployment, Service, Liveness/Readiness)
+Pod: smallest deployable unit. Deployment: desired state Kubernetes continuously reconciles (self-healing). Service: stable network identity for churning pods (built-in service discovery). Liveness probe: is the process alive (restart if not)? Readiness probe: is it ready for traffic right now (withhold traffic without restarting if not)? See [Module 20](modules/20-deployment-infrastructure.md).
+
+### Rolling / Blue-Green / Canary Deployment
+Rolling: gradual instance replacement, but old/new versions coexist and serve traffic simultaneously (requires backward-compatible changes, Module 03). Blue-Green: two full environments, atomic traffic switch, no mixed-version risk, 2x infra cost during transition. Canary: small % of real traffic to the new version, compared against Module 19's SLIs before full rollout — caps blast radius to that traffic percentage. See [Module 20](modules/20-deployment-infrastructure.md).
+
+### Active-Active vs Active-Passive (Multi-Region)
+The same single-leader-vs-multi-leader trade-off (Module 09) applied at region scale. Active-passive: one region live, others standby (simpler, idle capacity, failover risk). Active-active: multiple regions live simultaneously (no idle capacity, lower latency, but inherits multi-leader write-conflict resolution). See [Module 20](modules/20-deployment-infrastructure.md).
+
+### RTO / RPO
+RTO (Recovery Time Objective): how long the system may stay down after a disaster. RPO (Recovery Point Objective): how much recent data may be lost. Low RPO requires synchronous cross-region replication (costly, adds latency to every write); a looser RPO allows cheaper async replication or periodic backups. See [Module 20](modules/20-deployment-infrastructure.md).

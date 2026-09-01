@@ -75,7 +75,7 @@ Progress tracker: [PROGRESS.md](PROGRESS.md)
 | # | Module | Status |
 |---|---|---|
 | 19 | [Observability: Metrics, Logs, Traces, SLI/SLO/Error Budgets](modules/19-observability.md) | ✅ |
-| 20 | Deployment & Infrastructure: Containers, K8s, Canary, Multi-Region, DR | ⬜ |
+| 20 | [Deployment & Infrastructure: Containers, K8s, Canary, Multi-Region, DR](modules/20-deployment-infrastructure.md) | ✅ |
 | 21 | Security: AuthN/AuthZ, OAuth/OIDC, Encoding vs Encryption vs Tokenization, Password Storage, Multi-Tenancy | ⬜ |
 
 ### Part VI — Architecture at Large
