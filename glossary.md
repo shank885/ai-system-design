@@ -346,3 +346,30 @@ The same single-leader-vs-multi-leader trade-off (Module 09) applied at region s
 
 ### RTO / RPO
 RTO (Recovery Time Objective): how long the system may stay down after a disaster. RPO (Recovery Point Objective): how much recent data may be lost. Low RPO requires synchronous cross-region replication (costly, adds latency to every write); a looser RPO allows cheaper async replication or periodic backups. See [Module 20](modules/20-deployment-infrastructure.md).
+
+### Authentication vs Authorization (401 vs 403)
+Authentication (AuthN): verifying who is making a request — failure is `401 Unauthorized` (really "unauthenticated"). Authorization (AuthZ): whether that identity may perform this action on this specific resource — failure is `403 Forbidden`. Authorization is checked per action and per resource, not once at login. See [Module 21](modules/21-security.md).
+
+### IDOR (Insecure Direct Object Reference)
+An endpoint that authenticates the caller but never checks they own or may access the specific resource requested (e.g. any logged-in user can read `/invoices/1043`). Fixed by a per-resource permission check, not by obscuring IDs. See [Module 21](modules/21-security.md).
+
+### Zero Trust / mTLS
+Zero trust: treat the internal network as hostile, so every service authenticates every caller and authorizes independently, rather than trusting anything inside a perimeter. mTLS (mutual TLS): both sides of a TLS connection present certificates, giving cryptographic service-to-service identity. See [Module 21](modules/21-security.md).
+
+### Session vs JWT
+Server-side session: a random ID mapped to state in a store — instant revocation, but a lookup per request. JWT: signed (not encrypted) claims verified locally with no lookup, but not revocable before expiry. Usual compromise: short-lived access tokens plus revocable refresh tokens; token lifetime trades the stolen-token window against refresh load. See [Module 21](modules/21-security.md).
+
+### OAuth 2.0 / OIDC
+OAuth 2.0: a delegation protocol granting an app scoped, revocable access to a user's resources without sharing their password (authorization code flow + PKCE for user apps; client credentials for service-to-service). It is authorization, not authentication. OIDC adds authentication via a signed ID token (with `iss`/`aud`/`sub`) that tells the client who logged in. See [Module 21](modules/21-security.md).
+
+### Encoding vs Encryption vs Hashing vs Tokenization
+Encoding (Base64): reversible by anyone, not security. Encryption: reversible with the key. Hashing: one-way fingerprint (HMAC adds a secret key so only key holders can produce it). Tokenization: replaces a value with a random surrogate mappable back only via a protected vault, shrinking compliance scope. See [Module 21](modules/21-security.md).
+
+### Envelope Encryption / KMS
+Data is encrypted locally with a data encryption key (DEK); the DEK is encrypted by a key-encryption key (KEK) that never leaves the KMS. One KMS call per key rather than per byte, cheap rotation, and per-tenant keys enable crypto-shredding (delete the key to make data unreadable). See [Module 21](modules/21-security.md).
+
+### Password Hashing (Salt, Argon2/bcrypt)
+Passwords are stored with a unique per-user salt and a deliberately slow, tunable, memory-hard hash (Argon2, scrypt, bcrypt) — never plaintext, encryption, or a fast hash like SHA-256. Salts defeat precomputed tables and cross-user batching; the slow hash makes brute force ~10^7x more expensive. See [Module 21](modules/21-security.md).
+
+### Multi-Tenancy (Silo / Bridge / Pool, Noisy Neighbor)
+Silo: dedicated database per tenant (strongest isolation, highest cost). Bridge: schema per tenant. Pool: shared tables keyed by `tenant_id` (cheapest, isolation enforced in software — take the tenant from the verified token, use row-level security). Noisy neighbor: one tenant's load degrading others, contained with per-tenant quotas and queues. See [Module 21](modules/21-security.md).
