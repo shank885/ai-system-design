@@ -26,7 +26,7 @@ Legend: ⬜ not started · 🔶 in progress · ✅ done (quiz passed)
 | 19 | Observability | ✅ | 2026-08-31 |
 | 20 | Deployment & Infrastructure | ✅ | 2026-09-01 |
 | 21 | Security | ✅ | 2026-12-11 |
-| 22 | Monoliths, Microservices, DDD, Mesh | ⬜ | |
+| 22 | Monoliths, Microservices, DDD, Mesh | 🔶 | |
 | 23 | Data Architecture | ⬜ | |
 | 24 | ML Systems Foundations | ⬜ | |
 | 25 | Inference at Scale | ⬜ | |

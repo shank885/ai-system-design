@@ -81,7 +81,7 @@ Progress tracker: [PROGRESS.md](PROGRESS.md)
 ### Part VI — Architecture at Large
 | # | Module | Status |
 |---|---|---|
-| 22 | Monoliths, Microservices, DDD, Gateways & Service Mesh | ⬜ |
+| 22 | [Monoliths, Microservices, DDD, Gateways & Service Mesh](modules/22-monoliths-microservices-ddd-mesh.md) | 🔶 |
 | 23 | Data Architecture: OLTP vs OLAP, Warehouses, Lakes, Lakehouses | ⬜ |
 
 ### Part VII — AI/ML Systems

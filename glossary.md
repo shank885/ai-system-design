@@ -373,3 +373,33 @@ Passwords are stored with a unique per-user salt and a deliberately slow, tunabl
 
 ### Multi-Tenancy (Silo / Bridge / Pool, Noisy Neighbor)
 Silo: dedicated database per tenant (strongest isolation, highest cost). Bridge: schema per tenant. Pool: shared tables keyed by `tenant_id` (cheapest, isolation enforced in software — take the tenant from the verified token, use row-level security). Noisy neighbor: one tenant's load degrading others, contained with per-tenant quotas and queues. See [Module 21](modules/21-security.md).
+
+### Monolith / Modular Monolith
+Monolith: a system built and deployed as one unit — in-memory calls, real ACID transactions, simple debugging; its problems are deployment, scaling, and failure coupling as teams grow, not raw traffic. Modular monolith: one deployment with enforced internal module boundaries and per-module data ownership, making later service extraction cheap. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Microservices / Distributed Monolith
+Microservices: independently deployable services that each own their data and talk only over the network — buying independent deployment, scaling, and fault isolation at the cost of latency, partial failure, and distributed data. Availability compounds across synchronous calls (10 serial services at 99.9% ≈ 99.0%). Distributed monolith: services split physically but still coupled (shared database, lockstep deploys) — all the costs, none of the benefits. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Conway's Law
+Systems tend to mirror the communication structure of the organization that builds them; service boundaries work best when aligned with team boundaries. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Bounded Context / Ubiquitous Language
+DDD concepts. Ubiquitous language: one precise shared vocabulary between engineers and domain experts within an area. Bounded context: the boundary within which one model and its language stay consistent — the same word ("Product", "Customer") means different things in different contexts. Bounded contexts are the natural candidates for service boundaries. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Aggregate / Domain Event
+Aggregate: a cluster of objects changed together through one root, forming the transactional consistency boundary — one transaction modifies one aggregate. Rules spanning aggregates are kept eventually consistent through domain events (e.g. "OrderPlaced") that other aggregates react to. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Anti-Corruption Layer
+A translation layer at a context boundary that converts a foreign model (legacy system, third-party API, another team's model) into your own, so its quirks and changes don't leak into your code. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Database per Service / CQRS
+Database per service: no service reads or writes another's database directly — only via its API or events. Cross-service queries then use API composition (call and join at request time) or CQRS (Command Query Responsibility Segregation): a separate read model kept up to date from events — fast and independent at read time, but eventually consistent. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Strangler Fig Pattern
+Migrating a monolith incrementally: put a routing layer in front, rebuild one capability at a time as a service, shift its traffic gradually, and repeat until the monolith can be retired. Data migration (kept in sync via CDC or outbox) is the hard part. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### North–South vs East–West Traffic / BFF
+North–south: traffic entering and leaving the system (managed by the API gateway). East–west: traffic between services inside it (managed by a service mesh). Backend for frontend (BFF): a separate thin gateway per client type (mobile, web, partner) so each can shape responses without coordinating with the others. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
+
+### Service Mesh (Sidecar, Data Plane, Control Plane)
+Infrastructure that moves service-to-service networking out of application code: a proxy next to each instance (data plane, often a sidecar) handles discovery, mTLS, retries, timeouts, and telemetry; a control plane distributes policy and certificates. Costs two extra proxy hops per call, per-pod resources, and operational complexity. Configure retries at one layer only — 3 layers × 3 attempts = 27× load. See [Module 22](modules/22-monoliths-microservices-ddd-mesh.md).
